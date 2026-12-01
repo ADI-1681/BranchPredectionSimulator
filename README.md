@@ -95,9 +95,9 @@ It helps students understand how prediction algorithms work, how prediction accu
 
 **Aditya Srivastava**
 
-**Aditya Pachauri**
-
 GitHub: [ADI-1681](https://github.com/ADI-1681)
+
+**Aditya Pachauri**
 
 GitHub: [Aditya Pachauri](https://github.com/pachauriaditya)
 
