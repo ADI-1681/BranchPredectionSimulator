@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Branch Prediction Simulator | CPU Performance Lab</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- HEADER -->
+        <header class="top">
+            <div>
+                <div class="brand">
+                    COMPUTER ARCHITECTURE • INTERACTIVE LAB
+                </div>
+
+                <h1 class="title">
+                    Branch Prediction Simulator
+                </h1>
+            </div>
+
+            <span class="pill">
+                CPU PERFORMANCE ANALYSIS
+            </span>
+        </header>
+
+        <p class="subtitle">
+            Explore how predictors guess branch outcomes, learn from history,
+            and reduce pipeline penalties.
+        </p>
+
+        <!-- SIMULATION INPUTS -->
+        <section class="panel">
+
+            <div class="controls">
+
+                <!-- Custom branch sequence -->
+                <div class="field">
+                    <label>
+                        Branch pattern (T = Taken, N = Not Taken)
+                    </label>
+
+                    <input
+                        id="pattern"
+                        value="TTNTNNTT"
+                        placeholder="Example: TTNTNNTT"
+                    >
+                </div>
+
+                <!-- Preset patterns -->
+                <div class="field">
+                    <label>Preset pattern</label>
+
+                    <select id="preset">
+                        <option value="custom">Custom sequence</option>
+                        <option value="loop">Loop (TTTTN)</option>
+                        <option value="alternating">Alternating (TNTN)</option>
+                        <option value="mostly">Mostly Taken</option>
+                        <option value="mostlyn">Mostly Not Taken</option>
+                        <option value="random">Random pattern</option>
+                    </select>
+                </div>
+
+                <!-- Misprediction penalty -->
+                <div class="field">
+                    <label>Misprediction penalty (cycles)</label>
+
+                    <input
+                        id="penalty"
+                        type="number"
+                        min="1"
+                        max="100"
+                        value="10"
+                    >
+                </div>
+
+                <!-- Branch frequency -->
+                <div class="field">
+                    <label>Branches per instruction (%)</label>
+
+                    <input
+                        id="branchRate"
+                        type="number"
+                        min="0"
+                        max="100"
+                        value="20"
+                    >
+                </div>
+
+            </div>
+
+            <!-- SIMULATION BUTTONS -->
+            <div class="buttons">
+
+                <button class="btn primary" id="step">
+                    ▶ Next Branch
+                </button>
+
+                <button class="btn run" id="run">
+                    ⏩ Run All
+                </button>
+
+                <button class="btn" id="reset">
+                    ↻ Reset
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PERFORMANCE METRICS -->
+        <section class="metrics" id="metrics">
+        </section>
+
+        <!-- BRANCH TRACE & PREDICTOR STATE -->
+        <section class="split">
+
+            <!-- Branch execution history -->
+            <div class="panel">
+
+                <h2 class="section-title">
+                    Branch Trace
+                </h2>
+
+                <div id="trace" class="track">
+                </div>
+
+                <div class="status" id="status">
+                    Ready. Press <strong>Next Branch</strong> to begin simulation.
+                </div>
+
+                <p class="small">
+                    Gold outline marks the branch currently being evaluated.
+                    Green = correct prediction, red = misprediction.
+                </p>
+
+            </div>
+
+            <!-- 2-bit counter state -->
+            <div class="panel">
+
+                <h2 class="section-title">
+                    2-bit Predictor State
+                </h2>
+
+                <div class="fsm" id="fsm">
+                </div>
+
+                <div class="status" id="stateInfo">
+                    Initial state: Weakly Not Taken (01)
+                </div>
+
+                <p class="small">
+                    Counter saturates between 00 and 11.
+                    Upper bit decides the prediction.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FSM DIAGRAM & LIVE GRAPH -->
+        <section class="visuals">
+
+            <!-- State machine diagram -->
+            <div class="visual-panel">
+
+                <h2 class="section-title">
+                    2-bit Saturating Counter State Machine
+                </h2>
+
+                <div id="fsmDiagram">
+                </div>
+
+                <p class="small">
+                    T moves the counter toward 11; N moves it toward 00.
+                    Prediction changes only after crossing the weak-state boundary.
+                </p>
+
+            </div>
+
+            <!-- Misprediction graph -->
+            <div class="visual-panel">
+
+                <h2 class="section-title">
+                    Mispredictions so far, every predictor
+                </h2>
+
+                <div id="mispChart">
+                </div>
+
+                <div id="mispLegend" class="vlegend">
+                </div>
+
+                <p class="small">
+                    Each line shows cumulative prediction mistakes after every branch.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- BRANCH PREDICTION VISUALIZATION -->
+        <section class="panel">
+
+            <h2 class="section-title">
+                Prediction Boxes by Branch
+            </h2>
+
+            <div id="predStrip" class="prediction-strip">
+            </div>
+
+            <p class="small">
+                Actual outcome shown above; 2-bit prediction below.
+                Green = correct, red = wrong.
+            </p>
+
+        </section>
+
+        <!-- PREDICTOR COMPARISON TABLE -->
+        <section class="panel">
+
+            <h2 class="section-title">
+                Predictor Performance Comparison
+            </h2>
+
+            <div class="tablewrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Predictor</th>
+                            <th>Correct</th>
+                            <th>Wrong</th>
+                            <th>Accuracy</th>
+                            <th>Cycles Lost</th>
+                            <th>Est. Extra CPI</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="results">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- PERFORMANCE ANALYSIS -->
+        <section class="panel">
+
+            <h2 class="section-title">
+                Performance Notes
+            </h2>
+
+            <div id="notes" class="small">
+                Run the trace to generate a performance summary.
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Educational model • Simplified CPU branch prediction • Runs entirely in your browser
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

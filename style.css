@@ -1,0 +1,501 @@
+
+/* =====================================================
+   1. GLOBAL STYLES & COLOR VARIABLES
+===================================================== */
+
+:root {
+    --bg: #0b1020;
+    --panel: #121a2d;
+    --panel2: #18233a;
+    --line: #263650;
+    --text: #eef3ff;
+    --muted: #9aabc7;
+
+    --cyan: #58d7ff;
+    --green: #38d996;
+    --red: #ff657a;
+    --gold: #f7c75d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 10% 0, #14284b 0, transparent 40%),
+        var(--bg);
+
+    color: var(--text);
+    font: 15px/1.5 Inter, Segoe UI, Arial, sans-serif;
+}
+
+main {
+    max-width: 1180px;
+    margin: auto;
+    padding: 30px 22px 60px;
+}
+
+
+/* =====================================================
+   2. HEADER SECTION
+===================================================== */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.title {
+    font-size: clamp(26px, 4vw, 42px);
+    margin: 5px 0 0;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 8px 0 24px;
+}
+
+.pill {
+    display: inline-block;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 3px 9px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   3. MAIN PANEL & CONTROLS
+===================================================== */
+
+.panel {
+    background: linear-gradient(160deg, var(--panel), #101729);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 12px 28px #0002;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 12px;
+    align-items: end;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    background: #0c1425;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px;
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--cyan);
+}
+
+.buttons {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.btn {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--panel2);
+    color: var(--text);
+    padding: 10px 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+}
+
+.btn.primary {
+    background: var(--cyan);
+    color: #061522;
+    border-color: var(--cyan);
+}
+
+.btn.run {
+    background: #173c31;
+    color: #9affd0;
+    border-color: #26624e;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   4. PERFORMANCE METRICS
+===================================================== */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.metric {
+    background: #10192a;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 15px;
+}
+
+.metric .label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.metric .value {
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.metric .sub {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   5. BRANCH TRACE
+===================================================== */
+
+.split {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 16px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bit {
+    width: 34px;
+    height: 36px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    border: 1px solid var(--line);
+    background: #19253a;
+    color: var(--muted);
+}
+
+/* Taken branch styling */
+.bit.t {
+    color: #9affd0;
+    background: #16372f;
+    border-color: #2c775c;
+}
+
+/* Not Taken branch styling */
+.bit.n {
+    color: #ff9cab;
+    background: #3a1b2a;
+    border-color: #874155;
+}
+
+/* Highlight current branch */
+.bit.current {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.status {
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+.status strong {
+    color: var(--text);
+}
+
+
+/* =====================================================
+   6. 2-BIT PREDICTOR STATE MACHINE
+===================================================== */
+
+.fsm {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin: 12px 0;
+}
+
+.state {
+    padding: 10px 4px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    background: #10192a;
+}
+
+.state.active {
+    border-color: var(--gold);
+    background: #3a2d18;
+    color: #ffe6a5;
+    box-shadow: 0 0 16px #f7c75d22;
+}
+
+.state b {
+    display: block;
+    font-size: 18px;
+    color: inherit;
+}
+
+
+/* =====================================================
+   7. RESULTS TABLE
+===================================================== */
+
+.tablewrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+td {
+    font-size: 13px;
+}
+
+.good {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.bad {
+    color: var(--red);
+    font-weight: 800;
+}
+
+
+/* =====================================================
+   8. ACCURACY PROGRESS BAR
+===================================================== */
+
+.bar {
+    height: 8px;
+    border-radius: 20px;
+    background: #253148;
+    overflow: hidden;
+    margin-top: 7px;
+}
+
+.bar span {
+    height: 100%;
+    display: block;
+    background: var(--cyan);
+    width: 0;
+    transition: width 0.3s;
+}
+
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   9. VISUALIZATION PANELS
+===================================================== */
+
+.visuals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.visual-panel {
+    background: linear-gradient(160deg, var(--panel), #101729);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    margin: 16px 0;
+}
+
+.visual-panel svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Graph legend */
+.vlegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.vlegend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.vlegend i {
+    width: 18px;
+    height: 3px;
+    display: inline-block;
+}
+
+
+/* =====================================================
+   10. PREDICTION BOXES
+===================================================== */
+
+.prediction-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 10px 0;
+}
+
+.predbox {
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #111a2b;
+    text-align: center;
+    font-size: 11px;
+}
+
+.predbox.correct {
+    border-color: var(--green);
+    background: #15382d;
+}
+
+.predbox.wrong {
+    border-color: var(--red);
+    background: #3a1b2a;
+}
+
+.predbox b {
+    display: block;
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   11. FOOTER
+===================================================== */
+
+.footer {
+    text-align: center;
+    color: #63738f;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+
+/* =====================================================
+   12. RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .split,
+    .visuals {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 20px 13px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .metric .value {
+        font-size: 21px;
+    }
+}
