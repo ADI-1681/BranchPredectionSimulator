@@ -85,6 +85,8 @@ BranchPredectionSimulator/
 └── README.md
 ```
 
+
+
 ## 🎯 Project Objective
 
 The main objective of this project is to demonstrate the working principles of CPU branch prediction through an interactive simulation environment.
