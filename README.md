@@ -99,7 +99,7 @@ It helps students understand how prediction algorithms work, how prediction accu
 
 GitHub: [ADI-1681](https://github.com/ADI-1681)
 
-GitHub: [Aditya Pachauri] (https://github.com/pachauriaditya)
+GitHub: [Aditya Pachauri](https://github.com/pachauriaditya)
 
 
 
