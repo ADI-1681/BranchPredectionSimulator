@@ -1,4 +1,4 @@
-# 🚀 Branch Prediction Simulator
+#  Branch Prediction Simulator
 
 An interactive **CPU Branch Prediction Simulator** designed to visualize how branch prediction algorithms work, simulate prediction outcomes, and analyze processor performance through prediction accuracy and statistics.
 
