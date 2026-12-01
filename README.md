@@ -6,7 +6,7 @@ The project provides a visual and interactive way to understand branch predictio
 
 ## 🌐 Live Demo
 
-🔗 **Live Preview:** [Try Branch Prediction Simulator](YOUR-LIVE-DEMO-LINK)
+🔗 **Live Preview:** [Try Branch Prediction Simulator](https://branchpredectionsimulator.vercel.app/)
 
 ---
 
